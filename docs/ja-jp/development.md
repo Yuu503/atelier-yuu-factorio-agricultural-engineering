@@ -18,3 +18,12 @@ PowerShell 7、Python 3、Steam 版の Factorio 2.1 (Space Age) を使います�
 ## 別の MOD から液を足す
 
 段の表は `mod-data` の `agricultural-engineering` (`data_type` は `agricultural-engineering.tiers`) にあります。レシピ (分類 `agronet-fertilizing`) と液を足し、`data.tiers` に `kind` (`growth` か `quality`)、`rank`、`time`、`yield`、`quality` を載せます。`kind` ごとに `rank` の一番高いものが効きます。
+
+## GitHub で配布 zip を作る
+
+`.github/workflows/package.yml` が、ゲームを使わずに `mod/` を固めます。
+
+- `info.json` の版と同じ `v<版>` のタグを push すると、zip を付けたリリースができます。
+- Actions の画面から手動で動かすと、zip は実行結果の成果物になります (成果物は、もう一度 zip に包まれて落ちてきます)。
+
+画像の参照の漏れと、ゲームで動くことは確かめません。タグを打つ前に、手元で `python -I tools/package.py` を実行してください。
