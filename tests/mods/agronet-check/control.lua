@@ -20,7 +20,7 @@ local function equip(character)
   end
   -- 画面の確認用: 小型ステーション (端子の位置) と伝説の装置 (下半分を手で掘る)。
   character.insert{name = "agrobot-station-small", count = 3}
-  -- 公開前の確認表 (docs/screen-check-release.md) 用。
+  -- 公開前の画面確認用。
   character.insert{name = "constant-combinator", count = 5}
   character.insert{name = "agrobot-station-large", quality = "uncommon", count = 1}
   character.insert{name = "upgrade-planner", count = 1}

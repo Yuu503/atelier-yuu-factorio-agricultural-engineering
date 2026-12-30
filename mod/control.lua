@@ -139,7 +139,8 @@ local function status(one, online)
   if online == nil then online = connected(one.port) end
   if not online then return "not-connected" end
   if switched_off(one.machine) then return "disabled" end
-  if not one.machine.get_recipe() then return "no-recipe" end
+  local recipe = one.machine.get_recipe()
+  if not (recipe and recipe.enabled) then return "no-recipe" end  -- 研究前のレシピは選んでいない扱い
   if not enough(one, doses(one.machine)) then return "no-material" end
   return "working"
 end
@@ -329,7 +330,7 @@ local function supply(one, online)
   unstick(one.machine)
   if clear_dump(one, online) then return end
   local recipe, grade = machine.get_recipe()
-  if not (one.auto and recipe and online and powered(one)) then cancel(one) return end  -- 停電中は届けない
+  if not (one.auto and recipe and recipe.enabled and online and powered(one)) then cancel(one) return end  -- 停電中は届けない
   local quality = grade and grade.name or "normal"
   local items, wanted = {}, {}
   for _, ingredient in ipairs(recipe.ingredients) do

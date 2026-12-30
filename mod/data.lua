@@ -1,4 +1,4 @@
--- PoC: 物流網につながっている間、範囲内に植えた植物を早く育てる装置と、その肥料。
+-- 物流網につながっている間、範囲内に植えた植物を手助けする装置と、撒く液の素。
 -- 装置は同じ位置に 2 つを重ねる: ロボステーション型 (上半分を選ぶ。本体が接続の線と範囲を描く) と、工場型 (下半分を選ぶ。レシピで肥料の段を選ぶ)。
 -- 絵は graphics/v2 (Codex)。本体と影はロボステーション側、液・硝子・回るノズル・噴霧は control.lua が状態に合わせて重ねる。
 local util = require("util")
@@ -9,7 +9,7 @@ local ADVANCED = {0.6, 0.75, 1}
 local QUALITY = {1, 0.65, 1}
 local GRAPHICS = "__agricultural-engineering__/graphics/v2/"
 local function icons(name) return {{icon = GRAPHICS .. "icons/" .. name .. ".png", icon_size = 64}} end
--- 寸法と shift は docs/graphics-spec.md の納品の表。
+-- 寸法と shift は画像の納品時の指定に合わせる。
 local function layer(file, width, height, shift, extra)
   local l = {filename = GRAPHICS .. "entity/" .. file .. ".png", width = width, height = height, scale = 0.5, shift = shift}
   for k, v in pairs(extra or {}) do l[k] = v end

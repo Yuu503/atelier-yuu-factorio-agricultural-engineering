@@ -31,7 +31,11 @@ end
 script.on_init(function()
   local s = surface()
   s.always_day = true
+  -- 研究前は作れず、研究すると解放される。結果は画面なしの実行で出す。
+  local station = game.forces.player.recipes["agronet-fertilizer-station"]
+  local locked = not station.enabled
   game.forces.player.research_all_technologies()
+  storage.research_ok = locked and station.enabled
   s.request_to_generate_chunks({200, 0}, 10) s.force_generate_chunk_requests()
   for _, e in pairs(s.find_entities_filtered{area = {{-60, -60}, {460, 60}}}) do e.destroy() end
   local tiles = {}
@@ -277,4 +281,10 @@ script.on_event(defines.events.on_tick, function(event)
     check("removed-by-machine", not storage.b.valid)
     log("TEST done")
   end
+end)
+
+script.on_nth_tick(7, function()
+  if storage.research_ok == nil then return end
+  log("TEST " .. (storage.research_ok and "ok" or "NG") .. " research-unlocks-recipes")
+  storage.research_ok = nil
 end)
