@@ -1,2 +1,2 @@
-{"name":"agricultural-engineering","version":"0.1.0","title":"Agricultural Engineering","author":"yuu","homepage":"https://github.com/Yuu503/atelier-yuu-factorio-agricultural-engineering","factorio_version":"2.1",
+{"name":"agricultural-engineering","version":"0.1.0","title":"Agricultural Engineering","author":"Yuu503","homepage":"https://github.com/Yuu503/atelier-yuu-factorio-agricultural-engineering","factorio_version":"2.1",
 "description":"Devices connected to the logistic network support nearby plants.","dependencies":["base >= 2.1.0","space-age >= 2.1.0","? agricultural-robotics"]}
